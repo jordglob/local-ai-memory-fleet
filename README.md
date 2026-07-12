@@ -4,8 +4,7 @@
 remote-access layer, kept apart on purpose.*
 
 This repo holds the pieces of the AI Memory Stack that reach beyond one
-machine: turning a box into an always-on node, and driving the agent in a
-persistent terminal cockpit.
+machine: turning a box into an always-on node.
 
 - **`ai-memory-remote.sh`** (v2.10) — remote access & always-on setup for
   stack nodes. Role-aware (MAIN / NODE / SOLO): it sets up SSH + your public
@@ -13,11 +12,12 @@ persistent terminal cockpit.
   **WireGuard (fully local) first**, Tailscale for convenience or behind
   CGNAT, an optional Cloudflare DNS updater for dynamic IPs — plus a
   no-sleep + auto-restart power profile and a printed identity block.
-- **`ai-memory-mux.sh`** (v1.2) — launches the agent in a mouse-driven
-  two-pane tmux split (agent + terminal), with an ingest-on-start sweep of
-  fast local sources so every session begins with a fresh vault index.
 - **`ADVANCED-NETBOOT.md`** — a design **sketch** (not built) for zero-touch
   PXE/netboot provisioning of many machines at once.
+
+(`ai-memory-mux.sh`, the tmux cockpit, lived here briefly after the July 2026
+split; it moved back to `local-ai-memory` as the stack's standard interface —
+it can't lock you out of anything.)
 
 > ## Status — read this first
 >
@@ -44,5 +44,5 @@ Split out of `local-ai-memory` in July 2026 so the main product contains
 posture as the main repo: **MIT, unsupported, GitHub issues off** — read the
 code before you run it, fork it freely, no expectations either way.
 
-Note: these scripts still expect the main stack's vault and agent to exist —
-install and configure `local-ai-memory` first.
+Note: the remote script still expects the main stack's vault and agent to
+exist — install and configure `local-ai-memory` first.
